@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tin Tức</title>
+</head>
+<body>
+<style>
+         body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6f2ff; /* Light blue background */
+            color: #003366;
+           
+        }
+        h1 {
+            color: #004d99;
+             text-align: center;
+            padding-top: 20px;
+        }
+        h2 {
+            color: #004d99;
+            padding-top: 20px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+         header {
+            text-align: center;
+        }
+         .hover-container {
+            position: relative;
+            display: inline-block;
+        
+        }
+
+        .hover-image {
+            display: none; /* Ẩn hình ảnh ban đầu */
+            position: absolute;
+            top: 100%; /* Đặt hình ảnh ngay bên dưới văn bản */
+            left: 0;
+            z-index: 10;
+            width: 450px; /* Điều chỉnh kích thước hình ảnh */
+            height: auto;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hover-container:hover .hover-image {
+            display: block; /* Hiển thị hình ảnh khi di chuột qua container */
+        }
+        .image-container {
+    display: flex;       /* Kích hoạt Flexbox */
+    gap: 10px;          /* Khoảng cách giữa 2 hình */
+    justify-content: center; /* Căn giữa 2 hình (có thể thay bằng flex-start) */
+  }
+
+  .image-container img {
+    width: 48%;         /* Đảm bảo 2 hình cộng lại không quá 100% */
+    height: auto;       /* Giữ đúng tỷ lệ ảnh */
+    border-radius: 8px; /* Bo góc cho đẹp (tùy chọn) */
+  }
+  h5 {
+    font-size: 14px;
+    color: gray;
+     text-align: center;
+     font-family: Arial, sans-serif;
+  }
+   h6 {
+    font-size: 16px;
+    color: black;
+     text-align: center;
+     font-family: Arial, sans-serif;
+  }
+  p{
+    color: black;
+    font-size: 16px;
+  }
+  /* Reset cơ bản để không bị khoảng trắng ở trên và 2 bên */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main-navbar {
+    background-color: #003366; /* Màu xanh đậm giống hình */
+    width: 100%;
+    padding: 15px 0;
+    position: sticky; /* Giữ menu luôn ở trên cùng khi cuộn trang */
+    top: 0;
+    z-index: 9999;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Đẩy các mục menu về bên phải */
+    gap: 30px; /* Khoảng cách giữa các mục */
+    padding-right: 40px;
+}
+
+.nav-container a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-container a:hover {
+    color: #3fb24f; /* Hiệu ứng đổi màu khi di chuột qua */
+}
+
+/* Trang nào đang mở thì chữ sẽ đậm lên (tùy chọn) */
+.nav-container a.active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+    </style>
+</head>
+<body>
+     <header>
+        <img src="images/hinh dau.WEBP" alt="hình banner" style="width:1440x; height: 376px;">
+        <h1>REAL MADRID CF</h1>
+        <p>Niềm đam mê, Sức mạnh, Chiến thắng!</p>
+    </header>
+        <nav class="main-navbar">
+    <div class="nav-container">
+        <a href="1.html">Trang Chủ</a>
+        <a href="history.html">Lịch Sử</a>
+        <a href="news.html">Tin Tức</a>
+        <a href="team.html">Đội Hình</a>
+        <a href="fixtures.html">Lịch Thi Đấu</a>
+        <a href="1.html">Liên Hệ</a>
+    </div>
+</nav>
+    <h1>Tin Tức mới nhất của CLB Real Madrid </h1>
+    <div class="container" id="win1">
+        <h2>Tin Tức Mới Nhất</h2>
+        <h3>Lợi thế tại Champions League:</h3><p> Trước đó vào ngày 12/03, Real Madrid đã đè bẹp Manchester City với tỷ số 3-0 trong trận lượt đi vòng 1/8 nhờ cú hat-trick của đội trưởng Federico Valverde.
+            <div class="image-container">
+  <img src="images/win2.1.PNG" alt="Mô tả hình 1" style="width:1000px; height: 400px;">
+</div>
+<h5>Bảng tỉ số</h5>
+       <p>Federico Valverde tỏa sáng với cú hat-trick giúp Real Madrid thắng Man City 3-0 ở lượt đi vòng 1/8 Champions League.
+
+Đội bóng hoàng gia thi đấu phập phù ở La Liga khi thua hai trong năm trận gần nhất và bị Barca bỏ xa bốn điểm. Nhưng khi trở lại sân chơi quen thuộc Champions League, "Nhà vua" Real, CLB giàu truyền thống nhất châu Âu - lại thể hiện bộ mặt thăng hoa đến khó tin.
+
+Trên sân Bernabeu tối 11/3, Real chỉ kiểm soát bóng 40% nhưng vẫn tạo ra sức ép nghẹt thở. Đoàn quân dưới trướng Alvaro Arbeloa dứt điểm 12 lần với 7 cú trúng đích, đạt chỉ số bàn thắng kỳ vọng (xG) lên tới 2,59. Ngược lại, Man City dứt điểm bảy lần nhưng không tạo ra cơ hội thực sự rõ ràng và dừng lại ở mức xG 0,56 - con số phản ánh thế trận lép vế hiếm thấy của đội bóng Anh.</p>
+<div class="image-container">
+  <img src="images/win2.2.PNG" alt="Mô tả hình 1" style="width:700px; height: 400px;">
+</div>
+<h5>Federico Valverde vượt qua Gianluigi Donnarumma rồi sút vào lưới trống mở tỷ số trong trận Real thắng Man City 3-0 ở lượt đi vòng 1/8 Champions League trên sân Bernabeu, Madrid, Tây Ban Nha ngày 11/3/2026. Ảnh: PA</h5>
+
+<p>Ngôi sao sáng nhất trận là Federico Valverde. Phút 20, nhận bóng trong vòng cấm, Thibaut Courtois phất dài để Valverde thoát xuống bên phải. Tiền vệ người Uruguay đẩy bóng loại bỏ Nico O'Reilly trước khi vượt qua nốt Gianluigi Donnarumma rồi sút vào lưới trống mở tỷ số trong sự bùng nổ của khán đài Bernabeu.
+
+Trước đó, Courtois cũng kiến tạo cho Kylian Mbappe lập công trong trận thắng Kairat 5-0 ở vòng bảng. Nhờ vậy, Courtois trở thành thủ môn thứ hai có nhiều hơn một pha kiến tạo trong một mùa Champions League, sau Jose Francisco Molina khi khoác áo Deportivo La Coruna mùa 2003-2004.
+
+Real duy trì sức ép và ghi bàn nhân đôi cách biệt chỉ bảy phút sau. Trung vệ Ruben Dias nỗ lực cắt đường chuyền của Vinicius nhưng vô tình đưa bóng đến đúng vị trí của Valverde đang băng xuống. Cầu thủ 27 tuổi khống chế gọn gàng rồi dứt điểm chân trái chéo góc, đưa bóng đi ngoài tầm với của Donnarumma, nâng tỷ số lên 2-0 và lần đầu lập cú đúp tại Champions League.</p>
+<div class="image-container">
+  <img src="images/win2.3.PNG" alt="Mô tả hình 1" style="width:700px; height: 400px;">
+</div>
+<h5>Federico Valverde tỏa sáng với cú hat-trick trong hiệp một. Ảnh: PA</h5>
+
+<p>Nhưng Valverde chưa dừng lại. Phút 42, từ pha gẩy bóng của Brahim Diaz, tiền vệ Uruguay xộc vào vòng cấm, tâng bóng ngẫu hứng loại bỏ Marc Guehi rồi vô-lê chéo góc tung lưới đội khách. Cú hat-trick hoàn hảo giúp Real dẫn 3-0 ngay trước giờ nghỉ và khiến Bernabeu vỡ òa.
+
+Đây là lần thứ tư Real ghi ba bàn trong 45 phút đầu của một trận đấu loại trực tiếp Champions League, và là lần đầu tiên kể từ trận gặp Bayern Munich ở bán kết hồi tháng 4/2014.
+
+Tháng 2/2025, Kyllian Mbappe trở thành cầu thủ đầu tiên lập hat-trick vào lưới một đội bóng do Pep Guardiola dẫn dắt ở vòng loại trực tiếp Champions League, trong trận Real thắng Man City 3-1 ở lượt về vòng play-off. Tại Bernabeu hôm qua, Valverde trở thành người thứ hai làm được điều đó.
+
+Ngôi sao của Real cũng đi vào lịch sử khi trở thành cầu thủ thứ hai ghi hat-trick trước một CLB Anh trong hiệp một tại Champions League, sau Lionel Messi trong trận Barca gặp Arsenal hồi tháng 4/2010. Ba lần "xé lưới" Man City cũng bằng tổng số bàn Valverde ghi được trong 75 lần ra sân trước đó tại đấu trường này.</p>
+<div class="image-container">
+  <img src="images/win2.4.PNG" alt="Mô tả hình 1" style="width:700px; height: 400px;">
+</div>
+<h5>Real đè bẹp Man City ở Champions League</h5>
+<p>Real đã thắng đậm hơn nếu chắt chiu cơ hội. Tình huống đáng chú ý nhất đến ở phút 56, khi Vinicius bứt tốc từ giữa sân vào vòng cấm, bị Donnarumma phạm lỗi và mang về quả phạt đền. Nhưng trên chấm 11 mét, tiền đạo người Brazil chạy đà kiểu nhát dừng rồi sút nhẹ về góc phải, bị thủ môn Man City cản phá.
+
+Dù vậy, chiến thắng 3-0 vẫn đủ để Real nắm lợi thế rất lớn trước trận tái đấu tại Manchester ngày 17/3. Đội thắng ở cặp đấu này sẽ chạm trán Bayern Munich hoặc Atalanta tại tứ kết Champions League.</p>
+<h6>Nguồn: VnExpress " hình ảnh và nội dung lấy từ trang web VnExpress"</h6>
+  </div>
+    </div>
+       <h1><a href="news.html">Quay lại Trang Tin Tức</a></h1>
+</body>
+</html>

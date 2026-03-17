@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đội Hình Real Madrid</title>
+    <style>
+        /* 1. CẤU HÌNH CHUNG */
+        body {
+        
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Thay đổi dòng này để giống trang trước */
+    background-color: #e6f2ff; 
+    color: #003366;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Để nội dung sát lề trái như bạn muốn */
+      align-items: center; /* Căn giữa toàn bộ nội dung trang */
+        }
+
+        /* 2. HEADER & BANNER */
+       header {
+    text-align: center;
+}
+        header h1 {
+            color: #004d99;
+            margin: 15px 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-style: italic;
+            color: #555;
+        }
+
+        /* 3. SÂN BÓNG */
+        .pitch-container-vertical {
+            width: 500px;
+            height: 750px;
+            background-color: #4c8c4c; /* Màu cỏ xanh */
+            border: 5px solid #ffffff;
+            border-radius: 10px;
+            position: relative;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+    /* ... các dòng khác giữ nguyên ... */
+    overflow: visible; /* Cho phép các nhãn tên hiển thị ra ngoài rìa sân bóng */
+}
+        }
+
+        /* Các đường kẻ sân bóng */
+        .center-line-vertical {
+            position: absolute; width: 100%; height: 2px; background-color: white;
+            top: 50%; left: 0;
+        }
+        .center-circle-vertical {
+            position: absolute; width: 120px; height: 120px; border: 2px solid white;
+            border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        .penalty-box-top, .penalty-box-bottom {
+            position: absolute; width: 250px; height: 100px; border: 2px solid white;
+            left: 50%; transform: translateX(-50%);
+        }
+        .penalty-box-top { top: 0; }
+        .penalty-box-bottom { bottom: 0; }
+
+        /* 4. CẦU THỦ (HÌNH TRÒN CÓ ẢNH) */
+        .player-vertical {
+            position: absolute;
+            width: 65px;  /* Tăng kích thước để thấy rõ mặt */
+            height: 65px;
+            background-color: #eee;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            
+            /* Cấu hình để ảnh hiển thị đẹp trong hình tròn */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .player-vertical:hover {
+            transform: scale(1.2) translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border-color: #f3cf00; /* Màu vàng Real Madrid */
+        }
+
+        /* Nhãn tên cầu thủ khi hover */
+        .player-label-vertical {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 20, 40, 0.8);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .player-vertical:hover .player-label-vertical {
+            opacity: 1;
+        }
+
+        /* Gán ảnh cụ thể cho từng vị trí */
+        .gk { background-image: url('images/gk.jpg'); top: 88%; left: 50%; transform: translateX(-50%); border-color: #dc3545; }
+        
+        .lb { background-image: url('images/lb.jpg'); top: 72%; left: 15%; transform: translateX(-50%); }
+        .cb1 { background-image: url('images/cb1.jpg'); top: 75%; left: 38%; transform: translateX(-50%); }
+        .cb2 { background-image: url('images/cb2.jpg'); top: 75%; left: 62%; transform: translateX(-50%); }
+        .rb { background-image: url('images/rb.jpg'); top: 72%; left: 85%; transform: translateX(-50%); }
+
+        .cdm { background-image: url('images/cdm.jpg'); top: 55%; left: 50%; transform: translateX(-50%); }
+        .cm1 { background-image: url('images/cm1.jpg'); top: 45%; left: 25%; transform: translateX(-50%); }
+        .cm2 { background-image: url('cm2.jpg'); top: 45%; left: 75%; transform: translateX(-50%); }
+
+        .lw { background-image: url('images/lw.jpg'); top: 22%; left: 20%; transform: translateX(-50%); }
+        .st { background-image: url('images/st.jpg'); top: 15%; left: 50%; transform: translateX(-50%); }
+        .rw { background-image: url('images/rw.jpg'); top: 22%; left: 80%; transform: translateX(-50%); }
+
+        /* NÚT QUAY LẠI */
+        .back-link {
+            margin: 30px 0 60px 0;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        /* --- Thiết lập chung cho toàn bộ trang --- */
+* {
+    box-sizing: border-box; /* Đảm bảo padding và border không làm thay đổi kích thước thẻ */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif; /* Sử dụng font chữ dễ đọc */
+    background-color: #e6f2ff; /* Light blue background */
+    color: #003366;
+    display: flex;
+    justify-content: center; /* Căn giữa nội dung chính */
+    padding-top: 50px;
+}
+
+/* --- Container chính chứa toàn bộ nội dung --- */
+.main-container {
+    width: 100%;
+    max-width: 1200px; /* Độ rộng tối đa để đảm bảo giao diện đẹp trên mọi thiết bị */
+    padding: 0 20px;
+}
+
+/* --- Phần thông tin Đội trưởng --- */
+.captain-info {
+    display: flex;
+    align-items: center; /* Căn giữa các thành phần theo chiều dọc */
+    margin-bottom: 30px;
+}
+
+.star-icon {
+    font-size: 20px;
+    color: orange;
+    margin-right: 10px;
+}
+
+.captain-label {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.captain-name {
+    font-size: 18px;
+    color: #3fb24f; /* Màu xanh nổi bật cho tên đội trưởng */
+    font-weight: bold;
+}
+
+/* --- Tiêu đề chính --- */
+.main-title {
+    font-size: 28px;
+    color: #333;
+    text-transform: uppercase; /* In hoa toàn bộ tiêu đề */
+    border-left: 5px solid #3fb24f; /* Tạo một đường viền xanh bên trái để nhấn mạnh */
+    padding-left: 15px;
+    margin-bottom: 40px;
+}
+
+/* --- Container chứa lưới các card cầu thủ --- */
+.players-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px; /* Khoảng cách giữa 2 card */
+    
+    /* Thay đổi dòng này */
+    justify-content: flex-start; /* Đẩy tất cả card về bên trái */
+    
+    padding-left: 0; /* Đảm bảo không có khoảng cách dư bên trái */
+}
+
+/* --- Định dạng cho từng card cầu thủ --- */
+.player-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+    /* CHỈNH SỬA DÒNG NÀY: 
+       calc(25% - 12px) nghĩa là chia 4 cột và trừ đi khoảng cách gap */
+    width: calc(25% - 12px); 
+    
+    min-width: 250px; /* Đảm bảo card không bị quá bé trên màn hình nhỏ */
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+/* Phần trên của card (chứa ảnh) */
+.card-header {
+    background-color: #f5f5f5; /* Màu nền nhẹ cho phần đầu */
+    padding: 30px;
+    text-align: center; /* Căn giữa ảnh */
+}
+
+.player-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Cắt ảnh thành hình tròn */
+    object-fit: cover; /* Đảm bảo ảnh không bị méo */
+    border: 5px solid #fff; /* Viền trắng nổi bật cho ảnh */
+}
+
+/* Phần dưới của card (chứa thông tin) */
+.card-body {
+    padding: 20px 30px 30px 30px;
+}
+
+.player-number {
+    font-size: 36px;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.player-name {
+    font-size: 20px;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* --- Phần chi tiết thông tin cầu thủ --- */
+.player-details {
+    width: 100%;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between; /* Đẩy nhãn sang trái, giá trị sang phải */
+    margin-bottom: 12px;
+}
+
+.detail-label {
+    font-size: 16px;
+    color: #666;
+}
+
+.detail-value {
+    font-size: 16px;
+    color: #333;
+    font-weight: bold;
+}
+/* Reset cơ bản để không bị khoảng trắng ở trên và 2 bên */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main-navbar {
+    background-color: #003366; /* Màu xanh đậm giống hình */
+    width: 100%;
+    padding: 15px 0;
+    position: sticky; /* Giữ menu luôn ở trên cùng khi cuộn trang */
+    top: 0;
+    z-index: 9999;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Đẩy các mục menu về bên phải */
+    gap: 30px; /* Khoảng cách giữa các mục */
+    padding-right: 40px;
+}
+
+.nav-container a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-container a:hover {
+    color: #3fb24f; /* Hiệu ứng đổi màu khi di chuột qua */
+}
+
+/* Trang nào đang mở thì chữ sẽ đậm lên (tùy chọn) */
+.nav-container a.active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="images/hinh dau.WEBP" alt="Real Madrid Banner">
+        <h1>Real Madrid CF</h1>
+        <p>Niềm đam mê, Sức mạnh, Chiến thắng!</p>
+    </header>
+    <nav class="main-navbar">
+    <div class="nav-container">
+        <a href="1.html">Trang Chủ</a>
+        <a href="history.html">Lịch Sử</a>
+        <a href="news.html">Tin Tức</a>
+        <a href="team.html">Đội Hình</a>
+        <a href="fixtures.html">Lịch Thi Đấu</a>
+        <a href="1.html">Liên Hệ</a>
+    </div>
+</nav>
+    <h2 style="margin-top: 30px; color: #003366;">Đội Hình Xuất Phát Đề Nghị</h2>
+
+    <div class="pitch-container-vertical">
+        <div class="center-line-vertical"></div>
+        <div class="center-circle-vertical"></div>
+        <div class="penalty-box-top"></div>
+        <div class="penalty-box-bottom"></div>
+
+        <div class="player-vertical gk"><div class="player-label-vertical">Courtois (GK)</div></div>
+        
+        <div class="player-vertical lb"><div class="player-label-vertical">Mendy (LB)</div></div>
+        <div class="player-vertical cb1"><div class="player-label-vertical">Rüdiger (CB)</div></div>
+        <div class="player-vertical cb2"><div class="player-label-vertical">Militão (CB)</div></div>
+        <div class="player-vertical rb"><div class="player-label-vertical">Carvajal (RB)</div></div>
+        
+        <div class="player-vertical cdm"><div class="player-label-vertical">Tchouaméni (CDM)</div></div>
+        <div class="player-vertical cm1"><div class="player-label-vertical">Bellingham (CM)</div></div>
+        <div class="player-vertical cm2"><div class="player-label-vertical">Valverde (CM)</div></div>
+        
+        <div class="player-vertical lw"><div class="player-label-vertical">Vinícius Jr (LW)</div></div>
+        <div class="player-vertical st"><div class="player-label-vertical">Mbappé (ST)</div></div>
+        <div class="player-vertical rw"><div class="player-label-vertical">Rodrygo (RW)</div></div>
+    </div>
+    <div class="container" id="news">
+        <h1>Danh sách cầu thủ Real Madrid</h1>
+            <h2>Đội hình cầu thủ Real Madrid 2025-2026 mới nhất. Cập nhật danh sách đội hình, số áo cầu thủ CLB Real Madrid thi đấu mùa giải năm nay.</h2>
+        <div class="main-container">
+        <div class="captain-info">
+
+            <span class="star-icon">⭐</span>
+            <span class="captain-label">Đội trưởng:</span>
+            <span class="captain-name">Dani Carvajal</span>
+        </div>
+
+        <h1 class="main-title">THỦ MÔN</h1>
+
+        <div class="players-grid">
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/gk.jpg" alt="Thibaut Courtois" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">1</div>
+                    <div class="player-name">Thibaut Courtois</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Thủ môn</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">11/05/1992</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Belgium</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">667</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/gk2.jpg" alt="Andriy Lunin" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">13</div>
+                    <div class="player-name">Andriy Lunin</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Thủ môn</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">11/02/1999</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Ukraine</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">17</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <h1 class="main-title">Hậu Vệ</h1>
+             <div class="players-grid">
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/24.jpg" alt="Dean Huijsen" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">24</div>
+                    <div class="player-name">Dean Huijsen</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">15/04/2005</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">38</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/cb1.jpg" alt="Andriy Lunin" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">22</div>
+                    <div class="player-name">Antonio Rudiger</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">03/03/1993</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Germany</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">147</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/4.jpg" alt="David Alaba" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">4</div>
+                    <div class="player-name">David Alaba</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">24/06/1992</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Áo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">99</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/rb.jpg" alt="Daniel Carvajal" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">2</div>
+                    <div class="player-name">Daniel Carvajal</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">11/01/1992</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">121</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/18.jpg" alt="Alvaro Carreras" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">18</div>
+                    <div class="player-name">Alvaro Carreras</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">23/03/2003</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">1</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/lb.jpg" alt="Ferland Mendy" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">23</div>
+                    <div class="player-name">Ferland Mendy</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">08/06/1995</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">France</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">30</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/cb2.jpg" alt="Eder Militao" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">3</div>
+                    <div class="player-name">Eder Militao</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">18/01/1998</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Brazil</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">25</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/20.jpg" alt="Fran Garcia" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">20</div>
+                    <div class="player-name">Alvaro Carreras</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">14/08/1999</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">4</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/17.jpg" alt="Raul Asencio" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">17</div>
+                    <div class="player-name">Raul Asencio</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">13/02/2003</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">6</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <img src="images/12.jpg" alt="Trent Alexander-Arnold" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">12</div>
+                    <div class="player-name">Trent Alexander-Arnold</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Hậu Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">07/10/1998</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Anh</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">531</span>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>
+            <h1 class="main-title">Tiền Vệ</h1>
+             <div class="players-grid">
+              <div class="player-card">
+                <div class="card-header">
+                    <img src="images/19.jpg" alt="Dani Ceballos" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">19</div>
+                    <div class="player-name">Dani Ceballos</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">07/08/1996</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">60</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/6.jpg" alt="Eduardo Camavinga" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">6</div>
+                    <div class="player-name">Eduardo Camavinga</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">10/11/2002</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">France</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/cm1.jpg" alt="Jude Bellingham" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">19</div>
+                    <div class="player-name">Jude Bellingham</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">29/06/2003</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Anh</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">486</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/30.jpg" alt="Franco Mastantouno" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">30</div>
+                    <div class="player-name">Franco Mastantouno</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">14/08/2007</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Argentina</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">15</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/cdm.jpg" alt="Aurelien Tchouaméni" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">30</div>
+                    <div class="player-name">Aurelien Tchouaméni</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">27/01/2000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">France</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">26</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/cm2.jpg" alt="Federico Valverde" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">30</div>
+                    <div class="player-name">Franco Mastantouno</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">22/07/1998</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Uruguay</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">60</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/45.jpg" alt="Thiago Pitarch" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">30</div>
+                    <div class="player-name">Thiago Pitarch</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Vệ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">03/08/2007</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h1 class="main-title">Tiền Đạo</h1>
+             <div class="players-grid">
+              <div class="player-card">
+                <div class="card-header">
+                    <img src="images/lw.jpg" alt="Vinícius Junior" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">7</div>
+                    <div class="player-name">Vinícius Junior</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Đạo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">12/07/2000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">60</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/rw.jpg" alt="Rodrygo Goes" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">11</div>
+                    <div class="player-name">Rodrygo Goes</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Đạo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">09/01/2001</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Brazil</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">40</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/st.jpg" alt="Kylian Mbappé" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">11</div>
+                    <div class="player-name">Kylian Mbappé</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Đạo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">20/12/1998</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">France</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">1,222</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/16.jpg" alt="Gonzalo Garcia" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">16</div>
+                    <div class="player-name">Gonzalo Garcia</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Đạo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">24/03/2004</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Spain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/15.jpg" alt="Arda Guler" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">15</div>
+                    <div class="player-name">Arda Guler</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Đạo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">25/02/2005</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Thổ Nhĩ Kỳ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">24</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="player-card">
+                <div class="card-header">
+                    <img src="images/21.jpg" alt="Brahim Diaz" class="player-photo">
+                </div>
+                <div class="card-body">
+                    <div class="player-number">11</div>
+                    <div class="player-name">Brahim Diaz</div>
+                    <div class="player-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Vị trí</span>
+                            <span class="detail-value">Tiền Đạo</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Ngày sinh</span>
+                            <span class="detail-value">03/08/1999</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Quốc tịch</span>
+                            <span class="detail-value">Morocco</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Bài viết</span>
+                            <span class="detail-value">16</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+   <h1><a href="1.html">Quay lại Trang Chủ</a></h1>
+
+</body>
+</html>

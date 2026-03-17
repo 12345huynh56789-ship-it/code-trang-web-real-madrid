@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Lịch Sử</title>
+</head>
+<body>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6f2ff; /* Light blue background */
+            color: #003366;
+           
+        }
+        h1 {
+            color: #004d99;
+             text-align: center;
+            padding-top: 20px;
+        }
+        h2 {
+            color: #004d99;
+            padding-top: 20px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+         header {
+            text-align: center;
+        }
+         .hover-container {
+            position: relative;
+            display: inline-block;
+        
+        }
+
+        .hover-image {
+            display: none; /* Ẩn hình ảnh ban đầu */
+            position: absolute;
+            top: 100%; /* Đặt hình ảnh ngay bên dưới văn bản */
+            left: 0;
+            z-index: 10;
+            width: 450px; /* Điều chỉnh kích thước hình ảnh */
+            height: auto;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hover-container:hover .hover-image {
+            display: block; /* Hiển thị hình ảnh khi di chuột qua container */
+        }
+        /* Reset cơ bản để không bị khoảng trắng ở trên và 2 bên */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main-navbar {
+    background-color: #003366; /* Màu xanh đậm giống hình */
+    width: 100%;
+    padding: 15px 0;
+    position: sticky; /* Giữ menu luôn ở trên cùng khi cuộn trang */
+    top: 0;
+    z-index: 9999;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Đẩy các mục menu về bên phải */
+    gap: 30px; /* Khoảng cách giữa các mục */
+    padding-right: 40px;
+}
+
+.nav-container a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-container a:hover {
+    color: #3fb24f; /* Hiệu ứng đổi màu khi di chuột qua */
+}
+
+/* Trang nào đang mở thì chữ sẽ đậm lên (tùy chọn) */
+.nav-container a.active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+    </style>
+</head>
+<body>
+	 <header>
+        <img src="images/hinh dau.WEBP" alt="hình banner" style="width:1440x; height: 376px;">
+        <h1>REAL MADRID CF</h1>
+        <p>Niềm đam mê, Sức mạnh, Chiến thắng!</p>
+    </header>
+    <nav class="main-navbar">
+    <div class="nav-container">
+        <a href="1.html">Trang Chủ</a>
+        <a href="history.html">Lịch Sử</a>
+        <a href="news.html">Tin Tức</a>
+        <a href="team.html">Đội Hình</a>
+        <a href="fixtures.html">Lịch Thi Đấu</a>
+        <a href="1.html">Liên Hệ</a>
+    </div>
+</nav>
+    <h1>Lịch Sử của CLB Real Madrid!</h1>
+    <div class="container" id="history">
+        <h2>Lịch sử thành lập câu lạc bộ Real Madrid CF</h2>
+        <p>Real Madrid CF, thành lập ngày 6/3/1902, là câu lạc bộ bóng đá vĩ đại nhất thế kỷ 20 và hiện đại. Với biệt danh "Đội bóng Hoàng gia", Real thống trị bóng đá Tây Ban Nha (36 La Liga) và châu Âu (15 Cúp C1/Champions League), nổi tiếng với lối chơi tấn công, sân nhà Santiago Bernabéu và chính sách chiêu mộ "Dải ngân hà" (Galácticos).</p> 
+
+<p>Các giai đoạn lịch sử chính của Real Madrid:</p>
+<p>•Thành lập và Khởi đầu (1902–1950s): Ra đời từ nhóm sinh viên, năm 1920 được vua Alfonso XIII phong tước hiệu "Real" (Hoàng gia). Đội giành chức vô địch quốc gia đầu tiên năm 1932.</p>
+<p>•Kỷ nguyên Vàng - Thống trị châu Âu (1950s–1960s): Dưới thời chủ tịch Santiago Bernabéu, Real Madrid giành 5 Cúp C1 liên tiếp (1956–1960) cùng các huyền thoại Alfredo Di Stéfano, Ferenc Puskás.</p>
+<p>•Kỷ nguyên Quinta del Buitre (1980s): Thống trị quốc nội với 5 chức vô địch La Liga liên tiếp và 2 Cúp UEFA.</p>
+<p><div class="hover-container"> •Kỷ nguyên Dải ngân hà (Galácticos) (2000s):
+        <img src="images/chu tich.JPG" alt="Hình ảnh sẽ hiện lên" class="hover-image">
+    </div> Chủ tịch Florentino Pérez khởi xướng chính sách chiêu mộ các siêu sao toàn cầu như Zidane, Ronaldo, Beckham, Figo.</p>
+
+<p><div class="hover-container">Kỷ nguyên Cristiano Ronaldo 
+        <img src="images/Cristiano Ronaldo.JPG" alt="Hình ảnh sẽ hiện lên" class="hover-image">
+    </div></p>
+    <p>•kỷ lục (2009–2018): Sở hữu siêu sao Ronaldo, Real vô địch Champions League 4 lần trong 5 năm (bao gồm 3 lần liên tiếp 2016-2018) dưới thời Zidane.</p>
+   <p>•Hiện tại (2018–nay): Tiếp tục duy trì vị thế hàng đầu thế giới, giành thêm chức vô địch Champions League thứ 15 vào năm 2024 và xây dựng đội hình trẻ tài năng.</p>
+
+    </div>
+    <h1><a href="1.html">Quay lại Trang Chủ</a></h1>
+</body>
+</html>

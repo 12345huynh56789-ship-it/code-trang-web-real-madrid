@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lịch Thi Đấu</title>
+</head>
+<body>
+<style>
+         body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6f2ff; /* Light blue background */
+            color: #003366;
+        }
+        h1 {
+            color: #004d99;
+             text-align: center;
+            padding-top: 20px;
+        }
+        h2 {
+            color: #004d99;
+            padding-top: 20px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+         .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+         header {
+            text-align: center;
+        }
+          .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle; /* Căn giữa theo chiều dọc */
+        }
+        p {
+            color: red;
+            font-weight: bold;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #e9ecef;
+        }
+        .team-name {
+            font-weight: bold;
+            color: #333;
+            vertical-align: middle; /* Căn giữa theo chiều dọc */
+        }
+        .venue {
+            font-style: italic;
+            color: #555;
+        }
+        .team-logo {
+            width: 60px; /* Kích thước logo */
+            height: 50px;
+            margin-right: 8px; /* Khoảng cách giữa logo và tên đội */
+            vertical-align: middle; /* Căn chỉnh logo với văn bản */
+            border-radius: 50%; /* **Làm tròn logo** */
+        }
+        /* Reset cơ bản để không bị khoảng trắng ở trên và 2 bên */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main-navbar {
+    background-color: #003366; /* Màu xanh đậm giống hình */
+    width: 100%;
+    padding: 15px 0;
+    position: sticky; /* Giữ menu luôn ở trên cùng khi cuộn trang */
+    top: 0;
+    z-index: 9999;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Đẩy các mục menu về bên phải */
+    gap: 30px; /* Khoảng cách giữa các mục */
+    padding-right: 40px;
+}
+
+.nav-container a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-container a:hover {
+    color: #3fb24f; /* Hiệu ứng đổi màu khi di chuột qua */
+}
+
+/* Trang nào đang mở thì chữ sẽ đậm lên (tùy chọn) */
+.nav-container a.active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+    </style>
+</head>
+<body>
+     <header>
+        <img src="images/hinh dau.WEBP" alt="hình banner" style="width:1440x; height: 376px;">
+        <h1>REAL MADRID CF</h1>
+        <h2>Niềm đam mê, Sức mạnh, Chiến thắng!</h2>
+    </header>
+        <nav class="main-navbar">
+    <div class="nav-container">
+        <a href="1.html">Trang Chủ</a>
+        <a href="history.html">Lịch Sử</a>
+        <a href="news.html">Tin Tức</a>
+        <a href="team.html">Đội Hình</a>
+        <a href="fixtures.html">Lịch Thi Đấu</a>
+        <a href="1.html">Liên Hệ</a>
+    </div>
+</nav>
+    <h1>Lịch thi đấu và kết của của Real Madrid</h1>
+ <div class="container">
+    <h2>Tháng 03/2026</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ngày</th>
+                    <th>Thời gian</th>
+                    <th>Tỉ số</th>
+                    <th>Đối thủ</th>
+                    <th>Giải đấu</th>
+                    <th>Xem chi tiết</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2026/03/12</td>
+                    <td>03:00</td>
+                    <td><p>3 : 0</p></td>
+                    <td class="Man City">
+                        <img src="images/mancity.PNG" alt="Logo đội B" class="team-logo"> Man City
+                    </td>
+                    <td>Cúp C1</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/real-madrid-vs-man-city-304061.html">Tại Đây</a></td>
+                </tr>
+                <tr>
+                    <td>2026/03/18</td>
+                    <td>03:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/mancity.PNG" alt="Logo đội B" class="team-logo"> Man City
+                    </td>
+                    <td>Cúp C1</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/man-city-vs-real-madrid-303758.html">Tại Đây</a></td>
+                </tr>
+                <tr>
+                    <td>2026/03/03</td>
+                    <td>03:00</td>
+                    <td><p>0 : 1</p></td>
+                    <td class="team-name">
+                        <img src="images/getafe.JPG" alt="Logo đội B" class="team-logo"> Getafe
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/real-madrid-vs-getafe-265342.html">Tại Đây</a></td>
+                </tr>
+               <tr>
+                    <td>2026/03/07</td>
+                    <td>03:00</td>
+                    <td><p>2 : 1</p></td>
+                    <td class="team-name">
+                        <img src="images/celtacago.PNG" alt="Logo đội B" class="team-logo"> Celta Vigo
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/celta-vigo-vs-real-madrid-265347.html">Tại Đây</a></td>
+                </tr>
+
+            </tbody>
+        </table>
+         <h2>Tháng 04/2026</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ngày</th>
+                    <th>Thời gian</th>
+                    <th>Tỉ số</th>
+                    <th>Đối thủ</th>
+                    <th>Giải đấu</th>
+                    <th>Xem chi tiết</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2026/04/04</td>
+                    <td>21:15</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/mallorca.JPG" alt="Logo đội B" class="team-logo"> Mallorca
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/mallorca-vs-real-madrid-265379.html">Tại Đây</a></td>
+                </tr>
+                <tr>
+                    <td>2026/04/13</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/girona.JPG" alt="Logo đội B" class="team-logo"> Girona
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/real-madrid-vs-girona-265392.html">Tại Đây</a></td>
+                </tr>
+                <tr>
+                    <td>2026/04/23</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/alaves.PNG" alt="Logo đội B" class="team-logo"> Alaves
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/real-madrid-vs-alaves-265412.html">Tại Đây</a></td>
+                </tr>
+               <tr>
+                    <td>2026/04/27</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/betis.JPG" alt="Logo đội B" class="team-logo"> Real Betis
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/real-betis-vs-real-madrid-265401.html">Tại Đây</a></td>
+                </tr>
+
+            </tbody>
+        </table>
+            <h2>Tháng 05/2026</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ngày</th>
+                    <th>Thời gian</th>
+                    <th>Tỉ số</th>
+                    <th>Đối thủ</th>
+                    <th>Giải đấu</th>
+                    <th>Xem chi tiết</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2026/05/04</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/espanyol.JPG" alt="Logo đội B" class="team-logo"> Espanyol
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/espanyol-vs-real-madrid-265417.html">Tại Đây</a></td>
+                </tr>
+                <tr>
+                    <td>2026/05/11</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/barcelona.JPG" alt="Logo đội B" class="team-logo"> Barcelona
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/barcelona-vs-real-madrid-265427.html">Tại Đây</a></td>
+                </tr>
+                <tr>
+                    <td>2026/05/15</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/real_oviedo.PNG" alt="Logo đội B" class="team-logo"> Real Oviedo
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/real-madrid-vs-real-oviedo-265442.html">Tại Đây</a></td>
+                </tr>
+               <tr>
+                    <td>2026/05/18</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/sevilla.JPG" alt="Logo đội B" class="team-logo"> Sevilla
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/sevilla-vs-real-madrid-265454.html">Tại Đây</a></td>
+                </tr>
+                <tr>
+                    <td>2026/05/25</td>
+                    <td>00:00</td>
+                    <td><p>VS</p></td>
+                    <td class="team-name">
+                        <img src="images/athletic-bilbao.JPG" alt="Logo đội B" class="team-logo"> Athletic Club
+                    </td>
+                    <td>La Liga</td>
+                    <td><a href="https://bongda24h.vn/truc-tiep-ket-qua/real-madrid-vs-athletic-club-265462.html">Tại Đây</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+    </div>
+    <h1><a href="1.html">Quay lại Trang Chủ</a></h1>
+</body>
+</html>

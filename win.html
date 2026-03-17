@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tin Tức</title>
+</head>
+<body>
+<style>
+         body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6f2ff; /* Light blue background */
+            color: #003366;
+           
+        }
+        h1 {
+            color: #004d99;
+             text-align: center;
+            padding-top: 20px;
+        }
+        h2 {
+            color: #004d99;
+            padding-top: 20px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+         header {
+            text-align: center;
+        }
+         .hover-container {
+            position: relative;
+            display: inline-block;
+        
+        }
+
+        .hover-image {
+            display: none; /* Ẩn hình ảnh ban đầu */
+            position: absolute;
+            top: 100%; /* Đặt hình ảnh ngay bên dưới văn bản */
+            left: 0;
+            z-index: 10;
+            width: 450px; /* Điều chỉnh kích thước hình ảnh */
+            height: auto;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hover-container:hover .hover-image {
+            display: block; /* Hiển thị hình ảnh khi di chuột qua container */
+        }
+        .image-container {
+    display: flex;       /* Kích hoạt Flexbox */
+    gap: 10px;          /* Khoảng cách giữa 2 hình */
+    justify-content: center; /* Căn giữa 2 hình (có thể thay bằng flex-start) */
+  }
+
+  .image-container img {
+    width: 48%;         /* Đảm bảo 2 hình cộng lại không quá 100% */
+    height: auto;       /* Giữ đúng tỷ lệ ảnh */
+    border-radius: 8px; /* Bo góc cho đẹp (tùy chọn) */
+  }
+  h5 {
+    font-size: 14px;
+    color:gray;
+     text-align: center;
+     font-family: Arial, sans-serif;
+  }
+  h6 {
+    font-size: 16px;
+    color: black;
+     text-align: center;
+     font-family: Arial, sans-serif;
+  }
+  p{
+    color: black;
+    font-size: 16px;
+  }
+  /* Reset cơ bản để không bị khoảng trắng ở trên và 2 bên */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main-navbar {
+    background-color: #003366; /* Màu xanh đậm giống hình */
+    width: 100%;
+    padding: 15px 0;
+    position: sticky; /* Giữ menu luôn ở trên cùng khi cuộn trang */
+    top: 0;
+    z-index: 9999;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; /* Đẩy các mục menu về bên phải */
+    gap: 30px; /* Khoảng cách giữa các mục */
+    padding-right: 40px;
+}
+
+.nav-container a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-container a:hover {
+    color: #3fb24f; /* Hiệu ứng đổi màu khi di chuột qua */
+}
+
+/* Trang nào đang mở thì chữ sẽ đậm lên (tùy chọn) */
+.nav-container a.active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+    </style>
+</head>
+<body>
+     <header>
+        <img src="images/hinh dau.WEBP" alt="hình banner" style="width:1440x; height: 376px;">
+        <h1>REAL MADRID CF</h1>
+        <p>Niềm đam mê, Sức mạnh, Chiến thắng!</p>
+    </header>
+        <nav class="main-navbar">
+    <div class="nav-container">
+        <a href="1.html">Trang Chủ</a>
+        <a href="history.html">Lịch Sử</a>
+        <a href="news.html">Tin Tức</a>
+        <a href="team.html">Đội Hình</a>
+        <a href="fixtures.html">Lịch Thi Đấu</a>
+        <a href="1.html">Liên Hệ</a>
+    </div>
+</nav>
+    <h1>Tin Tức mới nhất của CLB Real Madrid </h1>
+    <div class="container" id="win">
+        <h2>Tin Tức Mới Nhất</h2>
+        <h3>Real Madrid vừa giành chiến thắng đậm 4-1 trước Elche tại vòng 28 La Liga vào rạng sáng ngày 15/03/2026, qua đó rút ngắn khoảng cách với đội đầu bảng Barcelona xuống còn 1 điểm.</h3>
+        <p>Arda Guler ghi siêu phẩm từ sân nhà, Real Madrid đánh bại Elche 4-1 qua đó tạm thu hẹp khoảng cách với Barca xuống còn 1 điểm khi đại kình địch chưa ra sân ở vòng 28 La Liga.Real Madrid trở lại La Liga với nhiệm vụ giành trọn 3 điểm nhằm gây áp lực lên Barcelona trong cuộc đua vô địch, dù thiếu vắng Mbappe vì chấn thương. Tuy nhiên, đội bóng Hoàng gia khởi đầu trận đấu khá chậm chạp và trong phần lớn hiệp một không tạo ra nhiều cơ hội rõ rệt.</p>
+          <div class="image-container">
+  <img src="images/win1.JPG" alt="Mô tả hình 1" style="width:350px; height: 500px;">
+  <img src="images/win2.JPG" alt="Mô tả hình 2" style="width:350px; height: 500px;">
+</div>
+<h5>Bộ đôi trung vệ Rudiger - Huijsen cùng nhau ghi bàn cho Real - Ảnh: RMCF</h5>
+<p>Dù vậy, sự khác biệt đã đến ở những phút cuối hiệp. Phút 39, Antonio Rudiger bất ngờ mở tỷ số sau tình huống bóng bật ra từ pha phá bóng của hàng thủ Elche. Trung vệ người Đức tung cú vô-lê quyết đoán trong vòng cấm, đưa Real Madrid vươn lên dẫn trước.
+
+Chỉ ít phút sau, đến lượt Federico Valverde tỏa sáng. Từ khu vực trước vòng cấm, tiền vệ Uruguay tung cú sút xa uy lực khiến thủ môn đối phương hoàn toàn bất lực, giúp Real Madrid bước vào giờ nghỉ với lợi thế 2-0.</p>
+<div class="image-container">
+  <img src="images/win3.JPG" alt="Mô tả hình 1" style="width:350px; height: 500px;">
+  <img src="images/win4.JPG" alt="Mô tả hình 2" style="width:350px; height: 500px;">
+  <img src="images/win5.JPG" alt="Mô tả hình 2" style="width:350px; height: 500px;">
+</div>
+<h5>Các ngôi sao Real thi nhau tỏa sáng - Ảnh: RMCF</h5>
+   
+ 
+    <p>Sang hiệp hai, HLV Arbeloa bắt đầu rút dần một số trụ cột để chuẩn bị cho trận tái đấu Man City tại Champions League.
+
+Tuy vậy, đội chủ nhà vẫn duy trì sức ép và tiếp tục có thêm bàn thắng ở phút 66. Hậu vệ trẻ Daniel Yanez tạt bóng chuẩn xác để Dean Huijsen băng xuống đánh đầu nâng tỷ số lên 3-0.
+
+Elche có bàn rút ngắn cách biệt ở phút 85 sau pha phản lưới của Miguel Angel Moran, bắt nguồn từ đường chuyền hỏng của Camavinga.</p>
+<div class="image-container">
+  <img src="images/win6.JPG" alt="Mô tả hình" style="width:350px; height: 600px; center">
+</div>
+<h5>Arda Guler với siêu phẩm từ phần sân nhà - Ảnh chụp màn hình</h5>
+<p>Tuy nhiên, Arda Guler đã khép lại trận đấu bằng siêu phẩm sút xa từ sân nhà (khoảng 65 mét), ấn định chiến thắng 4-1 cho Real Madrid. Kết quả này giúp đội bóng Hoàng gia tạm thu hẹp khoảng cách với Barcelona xuống còn 1 điểm, khi đại kình địch chưa ra sân ở vòng này.</p>
+<h2>Ghi bàn:</h2>
+<p><b>Real Madrid:</b> Rudiger 39', Valverde 45', Huijsen 66', Guler 89</p>
+<p><b>Elche:</b> Moran 85' (phản lưới)</p>
+<h2>Đội hình xuất phát</h2>
+<p><b>Real Madrid:</b> Courtois, Carvajal, Rudiger, Huijsen, Garcia, Valverde, Pitarch, Tchouameni, Camavinga, Vinicius, Brahim Diaz.</p>
+<p><b>Elche:</b> Dituro, Chust, Affengruber, Petrot, Sangare, Febas, Redondo, Valera, Neto, Silva, Cepeda.</p>
+<div class="image-container">
+  <img src="images/ketqua.PNG" alt="Mô tả hình" style="width:350px; height: 600px; center">
+</div>
+<h6>Nguồn: Vietnam.net " hình ảnh và nội dung lấy từ trang web Vietnam.net"</h6>
+  </div>
+    </div>
+       <h1><a href="news.html">Quay lại Trang Tin Tức</a></h1>
+</body>
+</html>
